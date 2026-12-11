@@ -1,347 +1,182 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lista de Presentes</title>
+  <title>Chá de Casa — Lista de Presentes</title>
+  <meta name="description" content="Lista de presentes do nosso chá de casa. Escolha um item de R$ 100 a R$ 500 e avise no WhatsApp." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>" />
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <style>
-    :root {
-      --bg: #f7f7fb;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --primary: #111827;
-      --primary-2: #2563eb;
-      --border: #e5e7eb;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-      --radius: 18px;
+    :root{
+      --bg:#faf6f0; --card:#ffffff; --text:#1f2937; --muted:#6b7280;
+      --primary:#9a3412; --primary-2:#c2410c; --accent:#b45309;
+      --border:#e7ddd2; --shadow:0 12px 32px rgba(0,0,0,.07); --radius:20px;
     }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
-      color: var(--text);
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 20px 16px 40px;
-    }
-
-    .hero {
-      background: radial-gradient(circle at top left, #eef2ff 0, #ffffff 45%);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
-      line-height: 1.1;
-    }
-
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 14px 0 18px;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: white;
-      color: var(--text);
-      border-radius: 999px;
-      padding: 10px 14px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-    }
-
-    .btn.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      min-height: 100%;
-    }
-
-    .thumb {
-      aspect-ratio: 1 / 1;
-      background: #f3f4f6;
-      width: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .content {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .title {
-      margin: 0;
-      font-size: 1.05rem;
-      line-height: 1.25;
-    }
-
-    .desc {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.45;
-    }
-
-    .meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: auto;
-      padding-top: 4px;
-      flex-wrap: wrap;
-    }
-
-    .price {
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-
-    .link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: white;
-      color: var(--primary);
-      flex: 1 1 auto;
-      min-width: 120px;
-    }
-
-    .link.primary {
-      background: var(--primary-2);
-      color: white;
-      border-color: var(--primary-2);
-    }
-
-    .empty {
-      padding: 18px;
-      border: 1px dashed var(--border);
-      border-radius: 18px;
-      color: var(--muted);
-      background: white;
-    }
-
-    @media (max-width: 480px) {
-      .container {
-        padding-left: 12px;
-        padding-right: 12px;
-      }
-
-      .hero {
-        padding: 18px;
-      }
-
-      .link {
-        min-width: 100%;
-      }
-    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+    .container{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+    .hero{background:linear-gradient(135deg,#7c2d12,#c2410c 55%,#ea580c);color:#fff;border-radius:28px;padding:36px 28px;box-shadow:var(--shadow);margin-bottom:20px}
+    .hero .eyebrow{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;opacity:.9;font-weight:700}
+    .hero h1{margin:10px 0 10px;font-size:clamp(2rem,5vw,3rem);line-height:1.05}
+    .hero p{margin:0;max-width:640px;font-size:1.05rem;line-height:1.55;opacity:.96}
+    .hero .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+    .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 13px;font-weight:700;font-size:.92rem}
+    .howto{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);margin-bottom:18px;display:flex;gap:14px;flex-wrap:wrap}
+    .howto div{flex:1;min-width:180px}.howto b{display:block;margin-bottom:3px}.howto span{color:var(--muted);font-size:.93rem;line-height:1.45}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+    .search{flex:1;min-width:220px;border:1px solid var(--border);border-radius:999px;padding:12px 16px;font-size:1rem;background:#fff;outline:none}
+    .search:focus{border-color:var(--primary-2);box-shadow:0 0 0 3px rgba(194,65,12,.15)}
+    .btn{appearance:none;border:1px solid var(--border);background:#fff;color:var(--text);border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer}
+    .btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    select.btn{padding:10px 12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .card.reserved{opacity:.75}.card.reserved .thumb{filter:grayscale(.4)}
+    .thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#fed7aa,#fde68a);display:flex;align-items:center;justify-content:center;font-size:3rem}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .content{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .title{margin:0;font-size:1.08rem;line-height:1.3}
+    .desc{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+    .price{font-weight:800;font-size:1.15rem}
+    .badge{font-size:.78rem;font-weight:800;border-radius:999px;padding:5px 9px;background:#dcfce7;color:#166534}
+    .badge.reserved{background:#fee2e2;color:#991b1b}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:12px;padding:11px 12px;font-weight:700;border:1px solid var(--border);background:#fff;color:var(--primary);flex:1;min-width:120px}
+    .link.primary{background:var(--primary-2);color:#fff;border-color:var(--primary-2)}
+    .link:disabled,.link.disabled{opacity:.55;pointer-events:none}
+    .empty,.loading{padding:22px;border:1px dashed var(--border);border-radius:18px;color:var(--muted);background:#fff;text-align:center}
+    .note{color:var(--muted);font-size:.9rem;text-align:center;margin-top:22px;line-height:1.5}
+    @media(max-width:520px){.hero{padding:26px 20px}.link{min-width:100%}}
   </style>
 </head>
 <body>
   <div class="container">
     <section class="hero">
-      <h1>Lista de presentes</h1>
-      <p>Escolha um item e clique em “Quero comprar” para me chamar no WhatsApp.</p>
+      <div class="eyebrow">Chá de casa • Lista de presentes</div>
+      <h1>Ajude a montar nosso lar 🏠</h1>
+      <p>Escolha um presente, clique em “Quero presentear” e me avise no WhatsApp. Assim eu marco o item como reservado e ninguém compra repetido.</p>
+      <div class="stats">
+        <span class="chip" id="statCount">— itens</span>
+        <span class="chip">R$ 100 a R$ 500</span>
+        <span class="chip" id="statAvailable">— disponíveis</span>
+      </div>
     </section>
 
-    <div class="toolbar">
-      <button class="btn active" id="sortDefault">Ordem da lista</button>
-      <button class="btn" id="sortPrice">Mais barato primeiro</button>
+    <div class="howto">
+      <div><b>1. Escolha</b><span>Use a busca ou filtre por faixa de preço.</span></div>
+      <div><b>2. Avise no WhatsApp</b><span>A mensagem já vai com o nome e o preço do item.</span></div>
+      <div><b>3. Pronto</b><span>Eu confirmo e marco como reservado.</span></div>
     </div>
 
-    <div id="list" class="grid"></div>
+    <div class="toolbar">
+      <input class="search" id="search" type="search" placeholder="Buscar presente… ex.: airfryer, panela, cama" aria-label="Buscar presente" />
+      <select class="btn" id="priceFilter" aria-label="Filtrar por preço">
+        <option value="all">Todos os preços</option>
+        <option value="100-200">R$ 100 a R$ 200</option>
+        <option value="200-350">R$ 200 a R$ 350</option>
+        <option value="350-500">R$ 350 a R$ 500</option>
+      </select>
+      <select class="btn" id="sort" aria-label="Ordenar">
+        <option value="default">Ordem da lista</option>
+        <option value="price-asc">Menor preço</option>
+        <option value="price-desc">Maior preço</option>
+      </select>
+    </div>
+
+    <div id="list" class="grid"><div class="loading">Carregando presentes…</div></div>
+    <p class="note">Preços de referência, sujeitos a confirmação na loja. Itens da planilha aparecem junto com os itens sugeridos abaixo — sem duplicar.</p>
   </div>
 
   <script>
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQcu-LxFsNU58tFaC59z5XWoCA4HNX9CXRk1mHhKWZXvWTxX7QAiwJXK83u-yxBwR0NnuHFaDwEkYQR/pub?output=csv";
     const WHATSAPP_NUMBER = "5511950597149";
-    const WHATSAPP_TEXT = "Olá! Quero informar intenção de compra de um item da lista.";
+    // Itens sugeridos de R$ 100 a R$ 500. A planilha continua valendo:
+    // se um item com o mesmo nome já estiver na planilha, ele não duplica.
+    const CURATED_ITEMS = [
+      { nome: "Airfryer 4L", descricao: "Fritadeira elétrica sem óleo, ideal para o dia a dia.", preco: "349,90", imagem: "", link: "" },
+      { nome: "Batedeira planetária", descricao: "Para bolos, pães e massas — um clássico da cozinha.", preco: "499,90", imagem: "", link: "" },
+      { nome: "Jogo de panelas antiaderentes (5 peças)", descricao: "Panelas e frigideira antiaderentes para cozinhar sem grudar.", preco: "399,90", imagem: "", link: "" },
+      { nome: "Aspirador de pó vertical", descricao: "Leve e prático para manter a casa limpa todos os dias.", preco: "299,90", imagem: "", link: "" },
+      { nome: "Jogo de cama casal (lençol + fronhas)", descricao: "Jogo de cama 100% algodão, confortável para todas as noites.", preco: "249,90", imagem: "", link: "" },
+      { nome: "Jogo de talheres 24 peças em inox", descricao: "Talheres completos para 6 pessoas, em aço inox.", preco: "199,90", imagem: "", link: "" },
+      { nome: "Liquidificador 2L", descricao: "Liquidificador potente para sucos, vitaminas e massas leves.", preco: "189,90", imagem: "", link: "" },
+      { nome: "Ferro de passar a vapor", descricao: "Ferro a vapor com base antiaderente, rápido e prático.", preco: "179,90", imagem: "", link: "" },
+      { nome: "Cafeteira elétrica", descricao: "Café fresquinho todos os dias, sem complicação.", preco: "149,90", imagem: "", link: "" },
+      { nome: "Sanduicheira / grill", descricao: "Para lanches, sanduíches e grelhados rápidos.", preco: "139,90", imagem: "", link: "" },
+      { nome: "Jogo de copos e taças", descricao: "Copos e taças para receber bem em casa.", preco: "129,90", imagem: "", link: "" },
+      { nome: "Chaleira elétrica", descricao: "Ferve água rápido para chá, café e chimarrão.", preco: "119,90", imagem: "", link: "" }
+    ];
+    const EMOJI = { "airfryer":"🍟","batedeira":"🎂","panela":"🍳","aspirador":"🧹","cama":"🛏️","talher":"🍴","liquidificador":"🥤","ferro":"👕","cafeteira":"☕","sanduicheira":"🥪","copo":"🥂","chaleira":"🫖" };
 
     let items = [];
-    let sortMode = "default";
+    let reserved = new Set(JSON.parse(localStorage.getItem("cha-casa-reservados") || "[]"));
 
-    function normalizeUrl(url) {
-      const value = String(url || "").trim();
-      if (!value) return "#";
-      if (/^(https?:\/\/|mailto:|tel:|\/\/)/i.test(value)) return value;
-      return `https://${value}`;
+    function esc(s){ return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+    function normalizeUrl(url){ const v=String(url||"").trim(); if(!v) return ""; if(/^(https?:\/\/|mailto:|tel:|\/\/)/i.test(v)) return v; return "https://"+v; }
+    function parsePrice(v){ const raw=String(v||"").trim(); if(!raw) return Infinity; const n=Number(raw.replace(/[R$\s]/g,"").replace(/\./g,"").replace(",",".").replace(/[^\d.-]/g,"")); return Number.isFinite(n)?n:Infinity; }
+    function formatPrice(v){ const n=parsePrice(v); if(!Number.isFinite(n)) return ""; return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+    function keyOf(name){ return String(name||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim(); }
+    function emojiFor(name){ const k=keyOf(name); for(const w in EMOJI){ if(k.includes(w)) return EMOJI[w]; } return "🎁"; }
+    function whatsappLink(item){ const text=`Olá! Quero presentear com o item "${item.nome}" (${formatPrice(item.preco)||"preço sob consulta"}) da lista do chá de casa.`; return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`; }
+
+    function filtered(){
+      const q=keyOf(document.getElementById("search").value);
+      const range=document.getElementById("priceFilter").value;
+      const sort=document.getElementById("sort").value;
+      let data=items.filter(it=>{
+        if(q && !keyOf(it.nome+" "+it.descricao).includes(q)) return false;
+        if(range!=="all"){ const [a,b]=range.split("-").map(Number); const p=parsePrice(it.preco); if(!(p>=a && p<=b)) return false; }
+        return true;
+      });
+      if(sort==="price-asc") data.sort((a,b)=>parsePrice(a.preco)-parsePrice(b.preco));
+      if(sort==="price-desc") data.sort((a,b)=>parsePrice(b.preco)-parsePrice(a.preco));
+      return data;
     }
 
-    function parsePrice(value) {
-      const raw = String(value || "").trim();
-      if (!raw) return Number.POSITIVE_INFINITY;
-
-      const cleaned = raw
-        .replace(/[R$\s]/g, "")
-        .replace(/\./g, "")
-        .replace(",", ".")
-        .replace(/[^\d.-]/g, "");
-
-      const n = Number(cleaned);
-      return Number.isFinite(n) ? n : Number.POSITIVE_INFINITY;
-    }
-
-    function formatPrice(value) {
-      const n = parsePrice(value);
-      if (!Number.isFinite(n) || n === Number.POSITIVE_INFINITY) return "";
-      return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    }
-
-    function whatsappLink() {
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_TEXT)}`;
-    }
-
-    function render() {
-      const list = document.getElementById("list");
-      const data = [...items];
-
-      if (sortMode === "price") {
-        data.sort((a, b) => {
-          const pa = parsePrice(a.preco);
-          const pb = parsePrice(b.preco);
-          if (pa === pb) return a.originalIndex - b.originalIndex;
-          return pa - pb;
-        });
-      } else {
-        data.sort((a, b) => a.originalIndex - b.originalIndex);
-      }
-
-      if (!data.length) {
-        list.innerHTML = `<div class="empty">Nenhum item encontrado.</div>`;
-        return;
-      }
-
-      list.innerHTML = data.map(item => {
-        const image = item.imagem ? normalizeUrl(item.imagem) : "";
-        const buyLink = normalizeUrl(item.link);
-        const priceText = formatPrice(item.preco);
-
-        return `
-          <article class="card">
-            ${image ? `<img class="thumb" src="${image}" alt="${item.nome || "Produto"}" loading="lazy" />` : ""}
-            <div class="content">
-              <h2 class="title">${item.nome || ""}</h2>
-              <p class="desc">${item.descricao || ""}</p>
-
-              <div class="meta">
-                <div class="price">${priceText || "Preço sob consulta"}</div>
-              </div>
-
-              <div class="actions">
-                <a class="link" href="${buyLink}" target="_blank" rel="noopener noreferrer">Abrir produto</a>
-                <a class="link primary" href="${whatsappLink()}" target="_blank" rel="noopener noreferrer">Quero comprar</a>
-              </div>
+    function render(){
+      const list=document.getElementById("list");
+      const data=filtered();
+      document.getElementById("statCount").textContent=`${items.length} itens`;
+      document.getElementById("statAvailable").textContent=`${items.filter(i=>!reserved.has(keyOf(i.nome))).length} disponíveis`;
+      if(!data.length){ list.innerHTML=`<div class="empty">Nenhum item encontrado com esse filtro. Tente outra busca.</div>`; return; }
+      list.innerHTML=data.map(item=>{
+        const isRes=reserved.has(keyOf(item.nome));
+        const image=item.imagem?normalizeUrl(item.imagem):"";
+        const buy=normalizeUrl(item.link);
+        return `<article class="card${isRes?" reserved":""}">
+          <div class="thumb">${image?`<img src="${esc(image)}" alt="${esc(item.nome)}" loading="lazy" onerror="this.parentElement.textContent='${emojiFor(item.nome)}';this.remove()">`:emojiFor(item.nome)}</div>
+          <div class="content">
+            <h2 class="title">${esc(item.nome)}</h2>
+            <p class="desc">${esc(item.descricao)}</p>
+            <div class="meta"><div class="price">${formatPrice(item.preco)||"Preço sob consulta"}</div><span class="badge${isRes?" reserved":""}">${isRes?"Reservado":"Disponível"}</span></div>
+            <div class="actions">
+              ${buy?`<a class="link" href="${esc(buy)}" target="_blank" rel="noopener noreferrer">Abrir produto</a>`:""}
+              <a class="link primary" href="${whatsappLink(item)}" target="_blank" rel="noopener noreferrer">${isRes?"Avisei no WhatsApp":"Quero presentear"}</a>
             </div>
-          </article>
-        `;
+          </div>
+        </article>`;
       }).join("");
     }
 
-    function setActiveButton(mode) {
-      document.getElementById("sortDefault").classList.toggle("active", mode === "default");
-      document.getElementById("sortPrice").classList.toggle("active", mode === "price");
-    }
+    function toggleReserved(name){ const k=keyOf(name); reserved.has(k)?reserved.delete(k):reserved.add(k); localStorage.setItem("cha-casa-reservados",JSON.stringify([...reserved])); render(); }
 
-    async function loadCSV() {
-      const response = await fetch(`${CSV_URL}${CSV_URL.includes("?") ? "&" : "?"}t=${Date.now()}`, {
-        cache: "no-store"
-      });
-      const text = await response.text();
-
-      const parsed = Papa.parse(text, {
-        header: true,
-        skipEmptyLines: true,
-        transformHeader: h => h.trim(),
-        transform: v => String(v || "").trim()
-      });
-
-      items = (parsed.data || []).map((row, index) => ({
-        originalIndex: index,
-        nome: row.nome || "",
-        descricao: row.descricao || "",
-        imagem: row.imagem || "",
-        link: row.link || "",
-        preco: row.preco || ""
-      }));
-
+    async function load(){
+      let sheet=[];
+      try{
+        const res=await fetch(`${CSV_URL}${CSV_URL.includes("?")?"&":"?"}t=${Date.now()}`,{cache:"no-store"});
+        const text=await res.text();
+        const parsed=Papa.parse(text,{header:true,skipEmptyLines:true,transformHeader:h=>h.trim(),transform:v=>String(v||"").trim()});
+        sheet=(parsed.data||[]).map(r=>({nome:r.nome||"",descricao:r.descricao||"",imagem:r.imagem||"",link:r.link||"",preco:r.preco||""})).filter(r=>r.nome);
+      }catch(e){ console.error(e); }
+      const seen=new Set(sheet.map(i=>keyOf(i.nome)));
+      items=[...sheet, ...CURATED_ITEMS.filter(i=>!seen.has(keyOf(i.nome)))];
       render();
     }
 
-    document.getElementById("sortDefault").addEventListener("click", () => {
-      sortMode = "default";
-      setActiveButton(sortMode);
-      render();
-    });
-
-    document.getElementById("sortPrice").addEventListener("click", () => {
-      sortMode = "price";
-      setActiveButton(sortMode);
-      render();
-    });
-
-    loadCSV().catch(err => {
-      console.error(err);
-      document.getElementById("list").innerHTML = `
-        <div class="empty">
-          Erro ao carregar o CSV. Verifique a URL publicada e o separador da planilha.
-        </div>
-      `;
-    });
+    ["search","priceFilter","sort"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+    load().catch(()=>{ document.getElementById("list").innerHTML=`<div class="empty">Não consegui carregar a lista agora. Recarregue a página e tente novamente.</div>`; });
   </script>
 </body>
 </html>
