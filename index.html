@@ -29,9 +29,6 @@
     header{border-bottom:1px solid var(--ink)}
     .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0 14px;
       font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
-    .topbar .mark{font-family:var(--serif);font-size:1.35rem;letter-spacing:0;text-transform:none;font-weight:500}
-    .topbar .mark em{color:var(--clay)}
-    @media(max-width:560px){.topbar .hide{display:none}}
 
     /* ——— capa ——— */
     .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,6vw,84px);padding:clamp(44px,7vw,84px) 0 clamp(36px,5vw,60px);align-items:end}
@@ -134,8 +131,7 @@
 <body>
   <header>
     <div class="wrap topbar">
-      <span class="mark">chá de <em>casa</em></span>
-      <span class="hide">lista de presentes</span>
+      <span>lista de presentes</span>
       <span id="topCount">— itens</span>
     </div>
   </header>
