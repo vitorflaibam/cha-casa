@@ -32,14 +32,12 @@
     .hero-title{grid-area:title}.lede{grid-area:text}.figures{grid-area:figures}
     h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.95rem,8vw,5.4rem);line-height:1.05;letter-spacing:.015em;margin:0;white-space:nowrap}
     h1 .clay{color:var(--clay)}
-    h1 .dot{color:var(--olive)}
-    .hosts{display:flex;align-items:center;gap:18px;margin:32px 0 0;font-family:var(--serif);font-size:clamp(1.35rem,3.4vw,2rem);font-weight:600;letter-spacing:.04em}
+    .hosts{display:flex;align-items:center;justify-content:center;gap:18px;text-align:center;margin:32px 0 0;font-family:var(--serif);font-size:clamp(1.35rem,3.4vw,2rem);font-weight:600;letter-spacing:.04em}
     .hosts em{color:var(--clay);font-style:normal;font-weight:500}
-    .hosts::after{content:"";height:1px;background:var(--line);flex:1;min-width:32px}
     .lede{margin:26px 0 0;max-width:46ch;font-size:1.06rem;line-height:1.75;color:var(--ink-soft)}
     .lede strong{color:var(--ink);font-weight:600}
     .hero>*{min-width:0}
-    .house{height:.84em;width:auto;vertical-align:-.06em;margin-right:.22em}
+    .house{height:.84em;width:auto;vertical-align:-.06em;margin-left:.22em}
     @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
     .figures{margin-top:0;border-top:1px solid var(--ink)}
     .figures div{display:flex;justify-content:space-between;align-items:baseline;padding:11px 2px;border-bottom:1px solid var(--line-soft);
@@ -129,7 +127,7 @@
   <main class="wrap">
     <section class="hero">
       <div class="hero-title">
-        <h1><svg class="house" viewBox="0 0 64 56" fill="none" stroke="#22301f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30 L32 7 L58 30"/><path d="M14 24 V52 H50 V24"/><path d="M26 52 V38 a6 6 0 0 1 12 0 V52" stroke="#a34a24"/></svg>Chá de <span class="clay">casa</span><span class="dot">.</span></h1>
+        <h1>Chá de <span class="clay">casa</span><svg class="house" viewBox="0 0 64 56" fill="none" stroke="#22301f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30 L32 7 L58 30"/><path d="M14 24 V52 H50 V24"/><path d="M26 52 V38 a6 6 0 0 1 12 0 V52" stroke="#a34a24"/></svg></h1>
         <p class="hosts">Vítor <em>e</em> Gustavo</p>
       </div>
       <p class="lede">Estamos montando nosso lar — e cada presente vira um pedaço dele: o café da manhã de domingo, a panela do almoço em família, a cama arrumada no fim do dia. <strong>Escolha um item da lista e avise no WhatsApp.</strong> A gente confirma com você e marca como reservado, para ninguém repetir.</p>
